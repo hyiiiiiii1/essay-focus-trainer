@@ -101,4 +101,266 @@ footer .serif{font-size:20px;font-style:italic;display:block;margin-bottom:6px}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--brown);color:#fff;padding:10px 20px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
 .toast.on{opacity:1}
 
-.big{display:flex;align-items:center;gap:16px;margin-top:20px;backgr
+.big{display:flex;align-items:center;gap:16px;margin-top:20px;background:var(--rose);border-radius:14px;padding:16px 18px}
+.big .n{font-family:"Playfair Display",serif;font-size:56px;line-height:1;color:var(--brown)}
+.big .n small{font-size:20px;color:var(--mute)}
+.big p{margin:0;font-size:14px}
+.dm{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--tan);font-size:14px}
+.dm i{font-style:normal;flex:0 0 26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff}
+.dm i.y{background:var(--ok)}.dm i.n{background:var(--bad)}.dm i.h{background:#d9a441}
+.pt{border:1.5px solid var(--tan);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:14px;background:#fffcf5}
+.pt .tg{display:inline-block;font-size:11px;font-weight:700;padding:1px 9px;border-radius:99px;margin-right:6px;background:var(--blue2);color:var(--brown)}
+.pt .tg.y{background:#d6e8d3;color:var(--ok)}.pt .tg.n{background:#f3d6cd;color:var(--bad)}.pt .tg.h{background:#f6e7bd;color:#8a6a12}
+.pt small{display:block;color:var(--mute);margin-top:3px}
+.fix{background:#fffbe6;border:1.5px dashed var(--tan2);border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px}
+.fix b{font-family:"Noto Serif HK",serif}
+ul.q3{padding-left:20px;margin:6px 0 0;font-size:14px}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#top">Essay Focus <span style="font-style:normal">·</span> 扣題</a>
+  <div class="links"><a href="#files">檔案</a><a href="#lab">實驗室</a><a href="#cases">案件</a><a href="#lab">開始</a></div>
+</nav>
+
+<header class="hero" id="top">
+  <div>
+    <div class="eyebrow">大學 essay 扣題偵探社</div>
+    <h1>破解題目嘅<br><em>真正要求</em>，<br>先動筆。</h1>
+    <p>好多失分唔係因為你寫得少，而係答咗另一條題。拆題、自我檢查、生成 AI 診斷，一步步揪出偏題位。</p>
+    <div class="btns"><a class="pill line" href="#files">睇下點運作</a><a class="pill dark" href="#lab">立即開案</a></div>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <div class="env"></div><div class="seal"></div>
+    <div class="photo"><div class="in"><div class="big">Evaluate?</div><div class="sm">DISCUSS · COMPARE · ASSESS</div></div></div>
+    <div class="stamp"><div>EF<small>NO. 26</small></div></div>
+  </div>
+</header>
+
+
+<section class="blk" id="files">
+  <h2 class="ttl">我嘅 <em>案件檔案</em></h2>
+  <div class="folders">
+    <a class="fd" href="#lab" data-go="t1"><div class="ph">🔍</div><div class="body"><span class="tag">Tool 01</span><h3>題目拆解</h3><p>認出指令詞、核心概念同評價標準。</p></div></a>
+    <a class="fd" href="#lab" data-go="t2"><div class="ph">📎</div><div class="body"><span class="tag">Tool 02</span><h3>答案診斷</h3><p>貼上大綱，即時評分並逐點指出偏題位。</p></div></a>
+    <a class="fd" href="#lab" data-go="t3"><div class="ph">📖</div><div class="body"><span class="tag">Tool 03</span><h3>指令詞字典</h3><p>同一題，唔同動詞，答法完全唔同。</p></div></a>
+    <a class="fd" href="#cases"><div class="ph">🗝️</div><div class="body"><span class="tag">Record</span><h3>測試案件</h3><p>真實測試：偏題大綱 1／5，扣題大綱 4／5。</p></div></a>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="blk" style="padding-bottom:10px">
+    <span class="eyebrow">呢個係唔係你？</span>
+    <h2 class="ttl">話我知，呢個人係 <em>你</em> 嗎…</h2>
+  </div>
+  <div class="notes">
+    <div class="note"><b>📎</b>「我寫咗好多，但老師話偏題。」</div>
+    <div class="note"><b>🧩</b>「背咗範文，換條題就唔識答。」</div>
+    <div class="note"><b>🔍</b>「Evaluate 同 Discuss 有咩分別？」</div>
+    <div class="note"><b>🎀</b>「明明有內容，分數都唔高。」</div>
+    <div class="note"><b>🗝️</b>「想知自己大綱夠唔夠扣題。」</div>
+  </div>
+  <div style="text-align:center;padding:6px 0 56px"><a class="pill blue" href="#lab">試下拆一條題</a></div>
+</section>
+
+<section class="stripe" id="lab">
+  <div class="blk">
+    <div class="lab">
+      <div class="key">🗝️</div>
+      <h2 style="font-size:24px">調查<em>實驗室</em></h2>
+      <p class="sub">診斷喺你部機本地即時完成，唔會上傳任何內容。</p>
+      <div class="tabs">
+        <button class="tab on" data-t="t1">題目拆解</button>
+        <button class="tab" data-t="t2">答案診斷</button>
+        <button class="tab" data-t="t3">指令詞字典</button>
+      </div>
+
+      <div id="t1">
+        <label class="l" for="q1">Essay 題目</label>
+        <textarea id="q1" placeholder="例如：Evaluate the effectiveness of Hong Kong's public transport policy in reducing car dependence."></textarea>
+        <div class="row"><button class="pill dark" id="go1">拆解題目</button><button class="pill line" id="ex1">用示範題</button></div>
+        <div id="out1" class="hide"></div>
+      </div>
+
+      <div id="t2" class="hide">
+        <label class="l" for="q2">題目</label>
+        <textarea id="q2" style="min-height:70px" placeholder="貼上 essay 題目（英文原題最準）"></textarea>
+        <label class="l" for="o2">你嘅大綱（每行一點，中英文都得）</label>
+        <textarea id="o2" style="min-height:150px" placeholder="1. ...&#10;2. ...&#10;3. ..."></textarea>
+        <label class="l" for="x2">補充核心詞（選填，用逗號分隔，例如：私家車, 依賴）</label>
+        <textarea id="x2" style="min-height:44px" placeholder="如果你用中文寫，加入題目核心概念嘅中文講法，診斷會更準"></textarea>
+        <div class="row"><button class="pill dark" id="go2">開始診斷</button><button class="pill line" id="ex2a">示範：偏題大綱</button><button class="pill line" id="ex2b">示範：扣題大綱</button></div>
+        <div id="out2" class="hide"></div>
+      </div>
+
+      <div id="t3" class="hide"><div id="dict"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="cases">
+  <h2 class="ttl">真實 <em>測試案件</em></h2>
+  <div class="cases">
+    <div class="case A"><div class="n">1 / 5</div><h3>大綱 A · 偏題版</h3>
+      <ul><li>只描述系統發達，冇評價成效</li><li>識別出「減少空氣污染」≠「減少私家車依賴」</li><li>結論讚揚系統，冇回答題目</li></ul></div>
+    <div class="case B"><div class="n">4 / 5</div><h3>大綱 B · 扣題版</h3>
+      <ul><li>有立場、評價標準、成效、局限</li><li>提醒標準要同論點一一對應</li><li>原因分析要由列舉變成因果解釋</li></ul></div>
+  </div>
+  <p class="sub" style="text-align:center;margin-top:22px">以上係早期人手＋AI 測試；網頁內置診斷為規則式（關鍵詞＋結構），只評扣題同結構，唔評內容事實對錯。</p>
+</section>
+
+<footer>
+  <span class="serif">Essay Focus Trainer</span>
+  MIT License · 學習輔助工具，AI 輸出請自行判斷
+</footer>
+<div class="toast" id="toast">已複製</div>
+
+<script>
+
+const CW=[
+{k:"evaluate",zh:"評價",do:"根據標準同證據作出判斷，講明成效、限制同原因。",bad:"只描述現況，冇判斷。",type:"judge",std:["成效指標（例如使用量、比例變化）","目標達成程度","副作用或限制"]},
+{k:"to what extent",zh:"在多大程度上",do:"表明程度立場（大致／部分／有限），用證據支持，仲要講反面。",bad:"只講同意或不同意，冇程度比較。",type:"judge",std:["程度判斷（大致／部分／有限）","正反證據強弱","適用範圍"]},
+{k:"assess",zh:"評估",do:"衡量重要性或成效，要有標準同結論。",bad:"列出因素，冇權衡。",type:"judge",std:["重要性或成效指標","證據強弱","整體權衡"]},
+{k:"discuss",zh:"討論",do:"呈現多個角度，比較後得出有理據嘅結論。",bad:"只列單一方面或純描述。",type:"balance",std:["不同角度或持份者","各自證據","整體結論"]},
+{k:"critically",zh:"批判地",do:"質疑假設、比較證據強弱、指出限制。",bad:"只複述理論，冇質疑。",type:"judge",std:["假設是否合理","證據強弱","理論限制"]},
+{k:"compare",zh:"比較",do:"直接逐點對照相同同相異，再下結論。",bad:"分開描述兩邊，冇直接比較。",type:"compare",std:["比較維度（至少 3 個）","相同點","相異點同原因"]},
+{k:"contrast",zh:"對比",do:"重點講差異，並解釋差異原因。",bad:"只講相似點。",type:"compare",std:["對比維度","差異大小","差異原因"]},
+{k:"analyse",zh:"分析",do:"拆解成部分，解釋關係同因果。",bad:"只描述表面現象。",type:"cause",std:["組成部分","因果鏈","關鍵變數"]},
+{k:"analyze",zh:"分析",do:"拆解成部分，解釋關係同因果。",bad:"只描述表面現象。",type:"cause",std:["組成部分","因果鏈","關鍵變數"]},
+{k:"examine",zh:"考察",do:"深入檢視證據同論點，指出含意。",bad:"只概述。",type:"cause",std:["證據來源","論點含意","限制"]},
+{k:"explain",zh:"解釋",do:"講清楚原因同機制（點解、點樣發生）。",bad:"只講「發生咗乜」。",type:"cause",std:["原因","機制","例子"]},
+{k:"justify",zh:"論證",do:"為一個立場提供理據，並回應反對意見。",bad:"只表態，冇理據。",type:"judge",std:["立場","理據","對反對意見嘅回應"]},
+{k:"describe",zh:"描述",do:"清楚講出特徵或過程，唔需要判斷。",bad:"過度評論，偏離描述。",type:"describe",std:["主要特徵","次序或結構","例子"]},
+{k:"outline",zh:"概述",do:"簡要交代主要點同結構。",bad:"陷入過多細節。",type:"describe",std:["主要點","結構","重點例子"]}
+];
+const STOP=new Set("the a an of in on to for and or is are be been does do did how what why which with by from as at that this these those their its it can could would should may might between among into than then also not no more most less very".split(" "));
+const GENERIC=new Set("effectiveness effective effect extent reducing reduce reduces promote promotes improve improves increase increases role degree level hong kong's kong hong".split(" "));
+const ZH={"public":"公共|公眾","transport":"交通|運輸","transportation":"交通|運輸","policy":"政策","car":"私家車|汽車|自駕|私人車","cars":"私家車|汽車|自駕","dependence":"依賴|倚賴","dependency":"依賴|倚賴","urban":"城市|市區|都市","redevelopment":"重建|重新發展|市區更新","inequality":"不平等|不均","social":"社會","sustainability":"可持續|永續","sustainable":"可持續|永續","housing":"房屋|住屋|住宅","climate":"氣候","carbon":"碳","emissions":"排放","pollution":"污染","land":"土地","development":"發展","city":"城市","cities":"城市","tourism":"旅遊","migration":"移民|遷移","gentrification":"士紳化|仕紳化","density":"密度","congestion":"擠塞|擁堵|塞車","accessibility":"可達性|可達","green":"綠色|綠化","energy":"能源","economic":"經濟","growth":"增長|成長","poverty":"貧窮","health":"健康","governance":"管治","planning":"規劃","smart":"智慧|智能","technology":"科技|技術","water":"水","flood":"水浸|洪水","risk":"風險","resilience":"韌性|抗災","globalisation":"全球化","globalization":"全球化"};
+const R={
+ judge:/有效|無效|成效|大致|部分有效|部分成功|有限|不足|未能|成功|失敗|效果|effective|ineffective|limited|largely|partly|overall|successful/i,
+ stance:/大致|基本上|整體|我認為|認為|立場|論點|主張|部分有效|有效但|有限|弊大於利|利大於弊|argue|claim|thesis|overall|largely|partly|mostly/i,
+ criteria:/標準|指標|準則|衡量|評價框架|維度|criteria|criterion|indicator|measure|benchmark|metric|framework/i,
+ evidence:/數據|統計|研究|報告|調查|案例|例如|比例|百分|%|\d{4}|data|statistic|study|survey|report|evidence|case|example/i,
+ counter:/然而|但是|但|不過|局限|限制|不足|反面|反駁|另一方面|雖然|儘管|仍然|仍有|however|although|despite|limitation|whereas|on the other hand|yet|but/i,
+ cause:/因為|由於|原因|導致|因此|造成|影響|令|使得|機制|所以|因而|because|cause|lead|due to|result|therefore|affect|impact|mechanism/i,
+ compare:/比較|相比|對比|相較|相同|相異|差異|不同|共同|而|相反|compare|whereas|while|differ|similar|contrast|both/i,
+ show:/說明|顯示|反映|證明|承擔|表明|reflect|show|indicate|demonstrate/i,
+ concl:/結論|總結|總括|整體而言|綜上|in conclusion|overall|to conclude/i
+};
+function label(w){return ZH[w]?ZH[w].split("|")[0]:w}
+function detect(q){const low=q.toLowerCase(),f=[];CW.forEach(c=>{const i=low.indexOf(c.k);if(i>=0&&!f.some(x=>x.zh===c.zh))f.push({...c,i})});return f.sort((a,b)=>a.i-b.i)}
+function tokens(s){return (s.toLowerCase().replace(/[^a-z\s'-]/g," ").split(/\s+/).filter(w=>w&&!STOP.has(w)&&w.length>2))}
+function focusOf(q){
+  const low=q.toLowerCase().replace(/[?.!]/g,"");
+  const cmdWords=new Set();CW.forEach(c=>c.k.split(" ").forEach(w=>cmdWords.add(w)));
+  const clean=a=>a.filter(w=>!cmdWords.has(w)&&!GENERIC.has(w.replace(/'s$/,""))&&!GENERIC.has(w));
+  const m=low.match(/.*\b(?:in|on|towards?|for|against)\b\s+(.+)$/);
+  let focus=m?clean(tokens(m[1])):[];
+  const all=clean(tokens(low));
+  if(!focus.length)focus=all.slice(-3);
+  const other=all.filter(w=>!focus.includes(w));
+  return {focus:[...new Set(focus)],other:[...new Set(other)]};
+}
+function rx(words,extra){
+  const parts=[];
+  words.forEach(w=>{const k=w.replace(/'s$/,"");parts.push(k);if(ZH[k])parts.push(ZH[k])});
+  (extra||[]).forEach(e=>e&&parts.push(e.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")));
+  return parts.length?new RegExp(parts.join("|"),"i"):null;
+}
+function splitPoints(o){return o.split(/\n+/).map(s=>s.replace(/^\s*(?:\d+[\.\)、．]|[-•*·])\s*/,"").trim()).filter(Boolean)}
+function typeOf(t){
+  if(R.judge.test(t)||R.stance.test(t))return"評價";
+  if(R.cause.test(t)||R.show.test(t))return"分析";
+  return"描述";
+}
+function diagnose(q,outline,extra){
+  const cws=detect(q), pts=splitPoints(outline), full=outline;
+  const {focus,other}=focusOf(q);
+  const rf=rx(focus,extra), ro=rx(other,[]);
+  const type=cws.length?cws[0].type:"judge";
+  const rows=pts.map((t,i)=>{
+    const hitF=rf&&rf.test(t), hitO=ro&&ro.test(t);
+    const ty=typeOf(t);
+    const rel=hitF?"回扣":(hitO||ty==="評價")?"部分":"未回扣";
+    let note="";
+    if(rel==="回扣"&&ty==="描述")note="扣到題目，但只係描述，未有判斷。";
+    else if(rel==="回扣")note="直接連結題目核心。";
+    else if(rel==="部分"&&!hitO)note="有判斷，但未連去「"+(focus.map(label).join(" / ")||"核心概念")+"」。";
+    else if(rel==="部分")note="只提到題目背景，未連去「"+(focus.map(label).join(" / ")||"核心概念")+"」。";
+    else note="冇連結題目核心概念。";
+    return {i:i+1,t,rel,ty,note};
+  });
+  const has=r=>r.test(full);
+  const cmdOK=type==="judge"?has(R.judge):type==="compare"?has(R.compare):type==="cause"?has(R.cause)||has(R.show):type==="balance"?(has(R.counter)&&has(R.stance)):true;
+  const dims=[
+   {n:"回應指令詞",ok:cmdOK,w:1.5,why:cmdOK?"見到對應「"+(cws[0]?cws[0].k:"題目要求")+"」嘅判斷／分析字眼。":"未見與「"+(cws[0]?cws[0].k:"指令詞")+"」對應嘅判斷、比較或因果表達。"},
+   {n:"有立場／判斷",ok:has(R.stance),w:1,why:has(R.stance)?"有表明立場或程度。":"未見明確立場，例如「大致有效但有局限」。"},
+   {n:"有評價標準",ok:has(R.criteria),w:1,why:has(R.criteria)?"有提及標準或指標。":"未提出點樣先算有效／重要。"},
+   {n:"有證據或案例",ok:has(R.evidence),w:1,why:has(R.evidence)?"有提及數據、案例或研究。":"未見數據、案例或研究支持。"},
+   {n:"有反面或限制",ok:has(R.counter),w:1,why:has(R.counter)?"有討論限制或反面。":"未見限制、反駁或另一面。"}
+  ];
+  const cov=rows.length?rows.reduce((s,r)=>s+(r.rel==="回扣"?1:r.rel==="部分"?0.4:0),0)/rows.length:0;
+  const desc=rows.length?rows.filter(r=>r.ty==="描述").length/rows.length:1;
+  const pts7=dims.reduce((s,d)=>s+(d.ok?d.w:0),0)+cov*2;
+  let sc=Math.max(1,Math.min(5,Math.round(1+pts7/7.5*4-(desc>0.7?0.3:0))));
+  if(cov<0.6)sc=Math.min(sc,4);
+  const nextRow=rows.find(r=>r.rel!=="回扣");
+  let fix,example;
+  const f=focus.map(label).join("／")||"題目核心";
+  if(cov<0.4){fix="大部分論點冇連去題目核心「"+f+"」。每個論點都要明確寫出同「"+f+"」嘅關係。";example="政策／現象 → 如何影響「"+f+"」 → 證據或限制 → 對題目嘅判斷。"}
+  else if(!dims[0].ok){fix="未回應指令詞。題目要你「"+(cws[0]?cws[0].zh:"回應題目")+"」，大綱要有對應動作。";example=cws[0]?cws[0].do:"先釐清題目要你做什麼。"}
+  else if(!dims[1].ok){fix="缺少立場。先用一句話講明你嘅答案。";example="整體而言，……大致／部分有效，但受……限制。"}
+  else if(!dims[2].ok){fix="缺少評價標準。先定「點樣先算有效」，再逐項回扣。";example="本文以（1）… （2）… （3）… 作為評價標準。"}
+  else if(!dims[3].ok){fix="缺少證據。每個主要論點至少配一個數據或案例。";example="例如以（年份）嘅（統計／報告）顯示……"}
+  else if(!dims[4].ok){fix="缺少反面或限制。加入『點解仍然……』嘅討論。";example="然而，即使……，仍然存在……，原因係……"}
+  else if(desc>0.5){fix="論點偏向描述。將『有咩』改為『點解／帶來咩結果』。";example="因為……，所以……，令「"+f+"」……"}
+  else if(cov<0.6){const bad=rows.filter(r=>r.rel!=="回扣").map(r=>r.i).join("、");fix="第 "+bad+" 點未直接連去題目核心「"+f+"」。逐點寫明佢點樣影響「"+f+"」。";example="因素 → 如何影響「"+f+"」 → 對整體評價嘅意義。"}
+  else {fix="結構完整。下一步係令每個論點嘅因果更清晰，並讓評價標準同論點一一對應。";example="標準 1 → 對應論點 → 判斷；標準 2 → 對應論點 → 判斷。"}
+  return {sc,cws,focus,other,rows,dims,cov,fix,example,nextRow};
+}
+
+const $=s=>document.querySelector(s);
+function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+function show(id){document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x.dataset.t===id));["t1","t2","t3"].forEach(i=>$("#"+i).classList.toggle("hide",i!==id))}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>show(b.dataset.t));
+document.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click",()=>show(a.dataset.go)));
+function card(c){return '<div class="cw"><b class="k">'+c.k+'</b><small>'+c.zh+'</small><br>'+c.do+'<br><span class="bad">常見失分</span>'+c.bad+'</div>'}
+const Q="Evaluate the effectiveness of Hong Kong's public transport policy in reducing car dependence.";
+const OA="1. 香港公共交通系統好發達，有地鐵、巴士、電車同小巴。\n2. 地鐵有幾條綫，覆蓋全港大部分地區，班次密。\n3. 巴士路線多，近年亦推出電動巴士。\n4. 公共交通減少空氣污染，對環境好。\n5. 結論：香港公共交通好完善，係世界先進例子。";
+const OB="1. 立場：政策大致有效，但有局限。\n2. 評價標準：私家車使用量、出行方式比例、公共交通可達性。\n3. 成效：用出行方式數據說明公共交通承擔大部分日常出行。\n4. 局限：個別區域接駁不足，私家車仍有吸引力。\n5. 原因分析：土地使用、成本同道路規劃嘅影響。\n6. 結論：有效但需針對接駁同需求管理改善。";
+
+function run1(){
+  const q=$("#q1").value.trim(); if(!q){$("#q1").focus();return}
+  const f=detect(q), fo=focusOf(q); let h=esc(q);
+  f.forEach(c=>{h=h.replace(new RegExp("("+c.k.replace(/ /g,"\\s+")+")","i"),"<mark>$1</mark>")});
+  const core=fo.focus.map(label).join("／")||"（請自行判斷）";
+  let o='<div class="q">'+h+'</div>';
+  o+=f.length?f.map(card).join(""):'<div class="cw">未偵測到常見指令詞，請自行找出題目要求你「做什麼」嘅動詞。</div>';
+  o+='<h4>核心概念</h4><p class="sub">你嘅答案要不斷回扣：<b style="color:var(--brown)">'+core+'</b></p>';
+  if(f[0]){o+='<h4>建議評價／組織標準</h4><ul class="q3">'+f[0].std.map(s=>"<li>"+s+"</li>").join("")+'</ul>'}
+  o+='<h4>動筆前三問</h4><ul class="q3"><li>我每一段有冇回應「'+(f[0]?f[0].zh:"題目要求")+'」？</li><li>我有冇明確寫出同「'+core+'」嘅關係？</li><li>我有冇立場，並交代限制或反面？</li></ul>';
+  $("#out1").innerHTML=o; $("#out1").classList.remove("hide");
+}
+function run2(){
+  const q=$("#q2").value.trim(),o=$("#o2").value.trim();
+  if(!q){$("#q2").focus();return} if(!o){$("#o2").focus();return}
+  const extra=$("#x2").value.split(/[,，、;；\n]/).map(s=>s.trim()).filter(Boolean);
+  const d=diagnose(q,o,extra);
+  const verdict=d.sc>=4?"扣題良好，可以進一步打磨":d.sc===3?"有基礎，但扣題仍不穩":d.sc===2?"大部分仍偏離題目":"基本未扣題，主要係描述";
+  let h='<div class="big"><div class="n">'+d.sc+'<small> / 5</small></div><p><b>'+verdict+'</b><br>指令詞：'+(d.cws[0]?d.cws[0].k+"（"+d.cws[0].zh+"）":"未偵測")+'　核心：'+(d.focus.map(label).join("／")||"—")+'</p></div>';
+  h+='<h4>結構檢查</h4>'+d.dims.map(x=>'<div class="dm"><i class="'+(x.ok?"y":"n")+'">'+(x.ok?"✓":"✕")+'</i><div><b>'+x.n+'</b><br><span class="sub">'+x.why+'</span></div></div>').join("");
+  h+='<h4>逐點回扣</h4>'+d.rows.map(r=>'<div class="pt"><span class="tg '+(r.rel==="回扣"?"y":r.rel==="部分"?"h":"n")+'">'+r.rel+'</span><span class="tg">'+r.ty+'</span>第 '+r.i+' 點：'+esc(r.t)+'<small>'+r.note+'</small></div>').join("");
+  h+='<div class="fix"><b>最需改善一點</b><br>'+d.fix+'<br><br><b>改寫方向（示範）</b><br>'+d.example+'</div>';
+  $("#out2").innerHTML=h; $("#out2").classList.remove("hide");
+  $("#out2").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("#go1").onclick=run1;
+$("#ex1").onclick=()=>{$("#q1").value=Q;run1()};
+$("#go2").onclick=run2;
+$("#ex2a").onclick=()=>{$("#q2").value=Q;$("#o2").value=OA;$("#x2").value="";run2()};
+$("#ex2b").onclick=()=>{$("#q2").value=Q;$("#o2").value=OB;$("#x2").value="";run2()};
+$("#dict").innerHTML=CW.filter(c=>c.k!=="analyze").map(card).join("");
+
+</script>
+</body>
+</html>
