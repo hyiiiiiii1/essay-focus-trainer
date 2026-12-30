@@ -40,10 +40,6 @@ nav .links a{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:
 .stamp{position:absolute;right:0;bottom:4%;width:92px;height:106px;background:#fff;padding:7px;transform:rotate(5deg);box-shadow:0 6px 14px rgba(74,42,23,.18);-webkit-mask:radial-gradient(circle 5px at 5px 5px,transparent 98%,#000) -5px -5px/10px 10px;mask:radial-gradient(circle 5px at 5px 5px,transparent 98%,#000) -5px -5px/10px 10px}
 .stamp div{height:100%;border:1.5px solid var(--brown2);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Playfair Display",serif;font-style:italic;color:var(--brown2);font-size:22px;line-height:1.1}
 .stamp small{font-size:9px;letter-spacing:1.5px;font-style:normal;font-family:"Noto Sans HK"}
-.ticker{background:var(--rose);overflow:hidden;white-space:nowrap;padding:11px 0;border-block:1px solid #e0cfbc}
-.ticker div{display:inline-block;animation:mv 28s linear infinite;font-family:"Playfair Display","Noto Serif HK",serif;font-style:italic;color:var(--brown2);font-size:15px}
-.ticker span{margin:0 22px}
-@keyframes mv{to{transform:translateX(-50%)}}
 section.blk{max-width:1000px;margin:0 auto;padding:64px 22px}
 .ttl{text-align:center;font-size:clamp(26px,5vw,34px);margin-bottom:34px}
 .folders{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 22px;max-width:640px;margin:0 auto}
@@ -101,4 +97,8 @@ h4{margin:22px 0 0;font-family:"Noto Serif HK",serif;font-size:16px}
 .case h3{font-size:15px}
 .case ul{padding-left:18px;margin:8px 0 0;font-size:13px;color:#5c4636}
 footer{background:var(--blue);padding:36px 22px;text-align:center;font-size:13px;color:var(--brown)}
-footer .serif{font-size:2
+footer .serif{font-size:20px;font-style:italic;display:block;margin-bottom:6px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--brown);color:#fff;padding:10px 20px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+.toast.on{opacity:1}
+
+.big{display:flex;align-items:center;gap:16px;margin-top:20px;backgr
