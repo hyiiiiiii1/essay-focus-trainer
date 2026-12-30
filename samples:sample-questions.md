@@ -1,5 +1,3 @@
-# Untitled
-
 ## 例 1
 
 題目：Evaluate the effectiveness of Hong Kong's public transport policy in reducing car dependence.
