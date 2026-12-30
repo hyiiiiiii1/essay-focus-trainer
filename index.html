@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Essay Focus Trainer｜扣題訓練器</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1f2433;--mute:#6b7285;--brand:#5b5bd6;--brand2:#8b5cf6;--ok:#16a34a;--warn:#f59e0b;--bad:#dc2626;--line:#e6e8f0;--r:18px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang HK","Noto Sans HK","Microsoft JhengHei",sans-serif;line-height:1.65}
+.hero{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;padding:56px 20px 84px;text-align:center}
+.hero h1{margin:0 0 8px;font-size:clamp(28px,6vw,44px);letter-spacing:.5px}
+.hero p{margin:0 auto;max-width:560px;opacity:.92;font-size:16px}
+.badge{display:inline-block;background:rgba(255,255,255,.2);padding:4px 12px;border-radius:99px;font-size:12px;margin-bottom:14px}
+.wrap{max-width:860px;margin:-56px auto 40px;padding:0 16px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:0 10px 30px rgba(31,36,51,.08);padding:22px;margin-bottom:18px}
+.tabs{display:flex;gap:8px;background:#eceefa;padding:6px;border-radius:14px;margin-bottom:18px}
+.tab{flex:1;border:0;background:transparent;padding:11px 8px;border-radius:10px;font-size:15px;font-weight:600;color:var(--mute);cursor:pointer}
+.tab.on{background:#fff;color:var(--brand);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+label{display:block;font-weight:600;margin:14px 0 6px;font-size:14px}
+textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;resize:vertical;min-height:90px;background:#fcfcff}
+textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(91,91,214,.15)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+button.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:700;font-size:15px;cursor:pointer;background:var(--brand);color:#fff}
+button.btn.ghost{background:#eef0fb;color:var(--brand)}
+button.btn:active{transform:scale(.98)}
+h2{margin:0 0 4px;font-size:19px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 6px}
+.cw{border-left:5px solid var(--brand);background:#f7f7ff;border-radius:12px;padding:12px 14px;margin-top:12px}
+.cw b.k{color:var(--brand);font-size:17px}
+.cw small{display:block;color:var(--mute)}
+.tag{display:inline-block;font-size:12px;background:#fee2e2;color:var(--bad);padding:1px 8px;border-radius:99px;margin-right:6px}
+mark{background:#ddd6fe;border-radius:5px;padding:0 3px}
+.q{background:#fafafe;border:1px dashed var(--line);border-radius:12px;padding:12px;margin-top:12px}
+pre{white-space:pre-wrap;word-break:break-word;background:#12141f;color:#e8eaf6;border-radius:14px;padding:16px;font-size:13.5px;margin:12px 0 0;max-height:340px;overflow:auto}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;margin-top:8px;cursor:pointer}
+.chk input{margin-top:5px;transform:scale(1.2)}
+.meter{height:12px;background:#eceefa;border-radius:99px;overflow:hidden;margin-top:12px}
+.meter i{display:block;height:100%;width:0;background:var(--bad);transition:.3s}
+.score{font-size:30px;font-weight:800}
+.hide{display:none}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#12141f;color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:.25s}
+.toast.on{opacity:1}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:10px 16px 40px}
+a{color:var(--brand)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <span class="badge">Early prototype · 早期原型</span>
+  <h1>🎯 扣題訓練器</h1>
+  <p>練習「答中題目」，而唔係只係背內容。拆題、自我檢查、生成 AI 診斷 prompt，全部喺你部機本地運行。</p>
+</header>
+
+<main class="wrap">
+  <div class="tabs">
+    <button class="tab on" data-t="t1">① 題目拆解</button>
+    <button class="tab" data-t="t2">② 答案診斷</button>
+    <button class="tab" data-t="t3">③ 指令詞字典</button>
+  </div>
+
+  <section id="t1" class="card">
+    <h2>題目拆解</h2>
+    <p class="sub">貼上 essay 題目，即時認出指令詞，並生成可貼入 AI 嘅拆題 prompt。</p>
+    <label for="q1">Essay 題目</label>
+    <textarea id="q1" placeholder="例如：Evaluate the effectiveness of Hong Kong's public transport policy in reducing car dependence."></textarea>
+    <div class="row">
+      <button class="btn" id="go1">分析題目</button>
+      <button class="btn ghost" id="ex1">用示範題</button>
+    </div>
+    <div id="out1" class="hide">
+      <div class="q" id="qshow"></div>
+      <div id="cws"></div>
+      <h2 style="margin-top:20px">AI 拆題 Prompt</h2>
+      <p class="sub">複製後貼入任何 AI 對話工具。</p>
+      <pre id="p1"></pre>
+      <div class="row"><button class="btn" id="cp1">📋 複製 Prompt</button></div>
+    </div>
+  </section>
+
+  <section id="t2" class="card hide">
+    <h2>答案診斷</h2>
+    <p class="sub">先用清單自我檢查，再生成 AI 診斷 prompt。只評扣題同結構，唔評事實對錯。</p>
+    <label for="q2">題目</label>
+    <textarea id="q2" style="min-height:70px"></textarea>
+    <label for="o2">你嘅大綱</label>
+    <textarea id="o2" style="min-height:140px" placeholder="1. ...&#10;2. ...&#10;3. ..."></textarea>
+
+    <label>自我檢查（誠實打剔）</label>
+    <div id="checks"></div>
+    <div class="meter"><i id="bar"></i></div>
+    <div style="margin-top:8px"><span class="score" id="sc">0</span> / 6 <span class="sub" id="msg">開始檢查吧</span></div>
+
+    <div class="row"><button class="btn" id="go2">生成診斷 Prompt</button></div>
+    <div id="out2" class="hide">
+      <pre id="p2"></pre>
+      <div class="row"><button class="btn" id="cp2">📋 複製 Prompt</button></div>
+    </div>
+  </section>
+
+  <section id="t3" class="card hide">
+    <h2>指令詞字典</h2>
+    <p class="sub">同一個題目，用咗唔同指令詞，答法完全唔同。</p>
+    <div id="dict"></div>
+  </section>
+</main>
+
+<footer>
+  Essay Focus Trainer · MIT License · 本工具只作學習輔助，AI 輸出請自行判斷。<br>
+  所有輸入只喺你嘅瀏覽器處理，不會上傳。
+</footer>
+<div class="toast" id="toast">已複製 ✅</div>
+
+<script>
+const CW=[
+{k:"evaluate",zh:"評價",do:"根據標準同證據作出判斷，講明成效、限制同原因。",bad:"只描述現況，冇判斷。"},
+{k:"to what extent",zh:"在多大程度上",do:"表明程度立場（大致／部分／有限），並用證據支持，仲要講反面。",bad:"只講同意或不同意，冇程度比較。"},
+{k:"assess",zh:"評估",do:"衡量重要性或成效，要有標準同結論。",bad:"列出因素，冇權衡。"},
+{k:"discuss",zh:"討論",do:"呈現多個角度，比較後得出有理據嘅結論。",bad:"只列單一方面或純描述。"},
+{k:"critically",zh:"批判地",do:"質疑假設、比較證據強弱、指出限制。",bad:"只複述理論，冇質疑。"},
+{k:"compare",zh:"比較",do:"直接逐點對照相同同相異，再下結論。",bad:"分開描述兩邊，冇直接比較。"},
+{k:"contrast",zh:"對比",do:"重點講差異，並解釋差異原因。",bad:"只講相似點。"},
+{k:"analyse",zh:"分析",do:"拆解成部分，解釋關係同因果。",bad:"只描述表面現象。"},
+{k:"analyze",zh:"分析",do:"拆解成部分，解釋關係同因果。",bad:"只描述表面現象。"},
+{k:"examine",zh:"考察",do:"深入檢視證據同論點，指出含意。",bad:"只概述。"},
+{k:"explain",zh:"解釋",do:"講清楚原因同機制（點解、點樣發生）。",bad:"只講「發生咗乜」。"},
+{k:"justify",zh:"論證",do:"為一個立場提供理據，並回應反對意見。",bad:"只表態，冇理據。"},
+{k:"describe",zh:"描述",do:"清楚講出特徵或過程，唔需要判斷。",bad:"過度評論，偏離描述。"},
+{k:"outline",zh:"概述",do:"簡要交代主要點同結構。",bad:"陷入過多細節。"}
+];
+const CHECKS=[
+"我有回應題目嘅指令詞（例如 evaluate、compare）",
+"我有清楚立場或判斷，唔係只係描述",
+"我定咗評價標準（點樣先算有效／重要）",
+"每個論點都有回扣題目核心概念",
+"我有證據或案例支持論點",
+"我有反面意見、限制或反駁"
+];
+const $=s=>document.querySelector(s);
+function toast(){const t=$("#toast");t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1400)}
+function copy(id){navigator.clipboard.writeText($(id).textContent).then(toast)}
+function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+  ["t1","t2","t3"].forEach(i=>$("#"+i).classList.toggle("hide",i!==b.dataset.t));
+});
+
+function detect(q){
+  const low=q.toLowerCase(),found=[];
+  CW.forEach(c=>{const i=low.indexOf(c.k);if(i>=0&&!found.some(f=>f.zh===c.zh))found.push({...c,i})});
+  return found.sort((a,b)=>a.i-b.i);
+}
+function breakdownPrompt(q){return [
+"你是一位嚴謹的大學文科導師。我會提供一條 essay 題目。請只分析題目，不要寫答案。",
+"請按以下格式輸出，每項最多 3 行：",
+"1. 指令詞：要求我做什麼",
+"2. 範圍與假設：地點、時間、主題；如題目沒有說明，標明「這是假設，需自行核對」",
+"3. 容易混淆的概念：列出意思相近但不應混用的詞，並說明差別",
+"4. 評價標準建議：如指令詞要求評價，提供 3 個可用標準，並說明為何適用",
+"5. 可能的立場方向：列出 3 種立場，不要替我選擇",
+"6. 常見偏題位：3 個",
+"7. 扣題檢查問題：3 條，要可用「是／否」回答",
+"","題目："+q].join("\n")}
+function diagPrompt(q,o){return [
+"你是一位嚴謹的大學文科導師。以下是一條 essay 題目和我的答案大綱。請只評估「扣題程度」和「結構」，不要評論事實是否正確。",
+"判斷「回扣」時要嚴格：必須明確連結題目核心概念，才可標示為「有」。",
+"請按以下格式輸出，每項最多 3 行：",
+"1. 指令詞回應：有 / 部分 / 沒有，並說明原因",
+"2. 偏題位置：指出哪一點偏離題目",
+"3. 論點回扣：逐點標示類型（描述 / 分析 / 評價）及是否回扣",
+"4. 結構問題：立場、層次、反駁、結論",
+"5. 最需改善一點：只選一點，並提供一句改寫示範（註明只是示範）",
+"6. 扣題分數：1–5 分，並用一句說明",
+"","題目："+q,"我的大綱："+o].join("\n")}
+
+function run1(){
+  const q=$("#q1").value.trim(); if(!q){$("#q1").focus();return}
+  const f=detect(q); let h=esc(q);
+  f.forEach(c=>{h=h.replace(new RegExp("("+c.k.replace(/ /g,"\\s+")+")","i"),"<mark>$1</mark>")});
+  $("#qshow").innerHTML=h;
+  $("#cws").innerHTML=f.length?f.map(c=>'<div class="cw"><b class="k">'+c.k+'</b> <small>'+c.zh+'</small>👉 '+c.do+'<br><span class="tag">常見失分</span>'+c.bad+'</div>').join(""):'<div class="cw">未偵測到常見指令詞，請自行找出題目中要求你「做什麼」嘅動詞。</div>';
+  $("#p1").textContent=breakdownPrompt(q); $("#out1").classList.remove("hide");
+}
+$("#go1").onclick=run1;
+$("#ex1").onclick=()=>{$("#q1").value="Evaluate the effectiveness of Hong Kong's public transport policy in reducing car dependence.";run1()};
+$("#cp1").onclick=()=>copy("#p1");
+
+$("#checks").innerHTML=CHECKS.map((t,i)=>'<label class="chk"><input type="checkbox" data-i="'+i+'"><span>'+t+'</span></label>').join("");
+function score(){
+  const n=document.querySelectorAll("#checks input:checked").length;
+  $("#sc").textContent=n; const p=n/6*100;
+  const b=$("#bar"); b.style.width=p+"%"; b.style.background=n>=5?"var(--ok)":n>=3?"var(--warn)":"var(--bad)";
+  $("#msg").textContent=n>=5?"結構相當完整":n>=3?"有基礎，補返缺少嘅部分":"大綱仍偏描述，先補立場同標準";
+}
+document.querySelectorAll("#checks input").forEach(x=>x.onchange=score);
+$("#go2").onclick=()=>{
+  const q=$("#q2").value.trim(),o=$("#o2").value.trim();
+  if(!q){$("#q2").focus();return} if(!o){$("#o2").focus();return}
+  $("#p2").textContent=diagPrompt(q,o); $("#out2").classList.remove("hide");
+};
+$("#cp2").onclick=()=>copy("#p2");
+
+$("#dict").innerHTML=CW.filter(c=>c.k!=="analyze").map(c=>'<div class="cw"><b class="k">'+c.k+'</b> <small>'+c.zh+'</small>👉 '+c.do+'<br><span class="tag">常見失分</span>'+c.bad+'</div>').join("");
+</script>
+</body>
+</html>
