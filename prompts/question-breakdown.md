@@ -1,5 +1,3 @@
-# Untitled
-
 # 題目拆解 Prompt
 
 你係大學文科導師。我會俾你一條 essay 題目。
