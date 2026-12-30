@@ -19,7 +19,7 @@ Most quiz tools test recall, not whether your answer addresses the question.
 （之後補充）
 
 ## 作者 Author
-你嘅名字或 GitHub 帳號
+jennn
 
 ## 授權 License
 見 LICENSE 檔案
