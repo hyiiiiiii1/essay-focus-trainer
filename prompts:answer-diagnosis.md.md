@@ -1,7 +1,3 @@
-# Untitled
-
-# 
-
 # 答案診斷 Prompt
 
 以下係一條 essay 題目同我嘅答案大綱。
